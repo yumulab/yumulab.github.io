@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ArticleContents from '../components/ArticleContents.astro';
+import { load } from 'cheerio';
 import { renderBody } from '../lib/content';
 import content from '../content/lab-assignment-2027.md?raw';
 
@@ -8,11 +8,191 @@ import content from '../content/lab-assignment-2027.md?raw';
 // Source: https://unruly-sink-6db.notion.site/2027-2026-2-3f92e4063ce68071bed3cb94e715c3c2
 const title = '湯村研究室 配属説明 2027 (2026年度2年生向け)';
 const { html, headings } = renderBody(content);
+const $ = load(html, {}, false);
+$('h1').remove();
+
+// Add visual grouping while keeping the Markdown as the source of the text.
+const intro = $('<section class="guide-intro" aria-label="研究室と配属の概要"></section>');
+let section = intro;
+for (const node of $.root().children().toArray()) {
+  const element = $(node);
+  if (element.is('h2')) {
+    section = $('<section class="guide-section"></section>').attr('aria-labelledby', element.attr('id')!);
+    $.root().append(section);
+  }
+  section.append(element);
+}
+intro.find('p').first().addClass('guide-notice');
+intro.find('p').eq(1).addClass('guide-lead');
+$.root().prepend(intro);
+
+const faq = $('h2').filter((_, element) => $(element).text() === 'FAQ').parent();
+faq.children('p').filter((_, element) => $(element).text().startsWith('Q. ')).addClass('faq-question');
+for (const question of faq.children('.faq-question').toArray()) {
+  const questionElement = $(question);
+  const answer = questionElement.nextUntil('.faq-question');
+  const item = $('<div class="faq-item"></div>');
+  questionElement.before(item);
+  item.append(questionElement, answer);
+}
+const body = $.root().html();
+const sections = headings.filter(heading => heading.depth === 2);
 ---
 
 <SiteLayout title={title} description={title} url="/lab2027.html" noindex>
-  <div class="content-grid">
-    <article class="main-column prose" set:html={html} />
-    <ArticleContents headings={headings.filter(heading => heading.depth > 1)} />
+  <div class="lab-guide">
+    <header class="guide-hero">
+      <p class="guide-eyebrow">SPATIAL INTERACTION LABORATORY</p>
+      <h1>湯村研究室 <span class="guide-title-line">配属説明 <span class="guide-year">2027</span></span><span class="guide-audience">(2026年度2年生向け)</span></h1>
+    </header>
+    <div class="guide-grid">
+      <aside class="guide-contents">
+        <nav aria-label="目次">
+          <h2>このページの内容</h2>
+          <ul>
+            {sections.map(heading => <li><a href={`#${encodeURIComponent(heading.id)}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
+      </aside>
+      <article class="guide-body prose" set:html={body} />
+    </div>
   </div>
 </SiteLayout>
+
+<style>
+  .lab-guide {
+    --guide-ink: #172c42;
+    --guide-accent: #126c79;
+    --guide-line: #dbe4ec;
+    color: #304254;
+    font-size: 1.067rem;
+    line-height: 1.9;
+  }
+
+  .guide-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 56px);
+    margin-bottom: 40px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #14283e 25%, #164956);
+    color: #fff;
+  }
+
+  .guide-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 380px;
+    aspect-ratio: 1;
+    right: -150px;
+    top: -130px;
+    border: 1px solid rgb(130 225 222 / 22%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 60px rgb(130 225 222 / 6%), 0 0 0 120px rgb(130 225 222 / 4%);
+    pointer-events: none;
+  }
+
+  .guide-eyebrow {
+    margin-bottom: 24px;
+    color: #a9e4e3;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .guide-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.6rem, 3.7vw, 2.7rem);
+    font-weight: 650;
+    letter-spacing: 0.025em;
+    line-height: 1.55;
+  }
+
+  .guide-title-line { display: block; }
+  .guide-year { color: #9be2de; font-variant-numeric: lining-nums; }
+  .guide-audience { display: block; margin-top: 20px; font-size: 1.067rem; font-weight: 400; letter-spacing: 0; }
+  .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-template-areas: 'body contents'; gap: 40px; align-items: start; }
+  .guide-body { grid-area: body; min-width: 0; }
+
+  .guide-contents {
+    grid-area: contents;
+    position: sticky;
+    top: 28px;
+    padding: 20px 0 20px 22px;
+    border-left: 2px solid var(--guide-line);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .guide-contents h2 { margin: 0 0 18px; color: var(--guide-ink); font-size: 1rem; }
+  .guide-contents ul { list-style: none; margin: 0; padding: 0; }
+  .guide-contents li + li { margin-top: 16px; }
+  .guide-contents a { display: block; color: #40596f; }
+  .guide-contents a:hover { color: var(--guide-accent); }
+
+  .guide-body :global(.guide-intro) { margin-bottom: 40px; }
+  .guide-body :global(.guide-notice) {
+    padding: 12px 16px;
+    border: 1px solid var(--guide-line);
+    border-left: 3px solid var(--guide-accent);
+    border-radius: 0 8px 8px 0;
+    background: #f3f7fa;
+    color: #405368;
+  }
+
+  .guide-body :global(.guide-lead) { color: var(--guide-ink); font-size: 1.15rem; line-height: 2; }
+  .guide-body :global(.guide-section) {
+    margin-top: 32px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--guide-line);
+    border-top: 3px solid var(--guide-accent);
+    border-radius: 0 0 12px 12px;
+    background: #fff;
+  }
+
+  .guide-body :global(.guide-section > h2) {
+    margin: 0 0 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--guide-line);
+    color: var(--guide-ink);
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    line-height: 1.65;
+  }
+
+  .guide-body :global(h3) { margin-block: 32px 16px; color: var(--guide-accent); font-size: 1.2rem; }
+  .guide-body :global(h4) { color: var(--guide-ink); font-size: 1.1rem; }
+  .guide-body :global(ul), .guide-body :global(ol) { padding-inline-start: 1.5em; }
+  .guide-body :global(li) { margin-bottom: 4px; }
+  .guide-body :global(li::marker) { color: var(--guide-accent); }
+  .guide-body :global(li > p) { margin-bottom: 4px; }
+  .guide-body :global(strong) { color: var(--guide-ink); }
+  .guide-body :global(a) { color: #175e9d; text-decoration: underline; text-decoration-color: #9db8cf; }
+  .guide-body :global(a:hover) { color: #0d465f; text-decoration-color: currentColor; }
+  .guide-body :global(a:focus-visible), .guide-contents a:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 4px; border-radius: 2px; }
+  .guide-body :global(iframe) { border: 1px solid var(--guide-line); border-radius: 8px; }
+  .guide-body :global(img) { border: 1px solid var(--guide-line); border-radius: 8px; }
+  .guide-body :global(.guide-section > :last-child), .guide-body :global(.guide-intro > :last-child) { margin-bottom: 0; }
+  .guide-body :global(.faq-item + .faq-item) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--guide-line); }
+  .guide-body :global(.faq-question) { margin-bottom: 12px; color: var(--guide-ink); font-size: 1.1rem; font-weight: 700; line-height: 1.8; }
+  .guide-body :global(.faq-item > :last-child) { margin-bottom: 0; }
+
+  @media (max-width: 900px) {
+    .guide-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'contents' 'body'; gap: 28px; }
+    .guide-contents { position: static; padding: 0 0 24px; border-left: 0; border-bottom: 1px solid var(--guide-line); }
+    .guide-contents h2 { margin-bottom: 12px; }
+    .guide-contents ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .guide-contents li + li { margin-top: 0; }
+    .guide-contents a { height: 100%; padding: 12px 14px; border: 1px solid var(--guide-line); border-radius: 6px; background: #f3f7fa; }
+    .guide-hero { margin-bottom: 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .guide-eyebrow { font-size: 0.8rem; letter-spacing: 0.06em; }
+    .guide-contents ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .guide-contents a { padding-block: 10px; }
+    .guide-body :global(.guide-section) { padding: 20px 16px; }
+  }
+</style>
