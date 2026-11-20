@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArticleContents from '../components/ArticleContents.astro';
+import { renderBody } from '../lib/content';
+import content from '../content/lab-assignment-2027.md?raw';
+
+// Keep this page outside the content listings and sitemap, with no incoming links.
+// Source: https://unruly-sink-6db.notion.site/2027-2026-2-3f92e4063ce68071bed3cb94e715c3c2
+const title = '湯村研究室 配属説明 2027 (2026年度2年生向け)';
+const { html, headings } = renderBody(content);
+---
+
+<SiteLayout title={title} description={title} url="/lab2027.html" noindex>
+  <div class="content-grid">
+    <article class="main-column prose" set:html={html} />
+    <ArticleContents headings={headings.filter(heading => heading.depth > 1)} />
+  </div>
+</SiteLayout>
