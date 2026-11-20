@@ -73,7 +73,7 @@ const sections = headings.filter(heading => heading.depth === 2);
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: clamp(28px, 5vw, 56px);
+    padding: clamp(20px, 2.5vw, 28px) clamp(24px, 5vw, 56px);
     margin-bottom: 40px;
     border-radius: 20px;
     background: linear-gradient(115deg, #14283e 25%, #164956);
@@ -95,7 +95,7 @@ const sections = headings.filter(heading => heading.depth === 2);
   }
 
   .guide-eyebrow {
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     color: #a9e4e3;
     font-size: 0.875rem;
     font-weight: 600;
@@ -111,9 +111,9 @@ const sections = headings.filter(heading => heading.depth === 2);
     line-height: 1.55;
   }
 
-  .guide-title-line { display: block; }
+  .guide-title-line { display: inline-block; }
   .guide-year { color: #9be2de; font-variant-numeric: lining-nums; }
-  .guide-audience { display: block; margin-top: 20px; font-size: 1.067rem; font-weight: 400; letter-spacing: 0; }
+  .guide-audience { display: block; margin-top: 10px; font-size: 1.067rem; font-weight: 400; letter-spacing: 0; }
   .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-template-areas: 'body contents'; gap: 40px; align-items: start; }
   .guide-body { grid-area: body; min-width: 0; }
 
