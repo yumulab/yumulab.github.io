@@ -18,7 +18,8 @@
 - 参加予定の方は、以下のフォームに登録してもらえると助かります。準備の参考にさせていただきます。ただし、申し込み必須ではありませんので、当日飛び込み参加もOKです。
 - [https://forms.gle/vX41MwPPNd5RbwLw5](https://forms.gle/vX41MwPPNd5RbwLw5)
 
-### 辻研湯村研合同説明会
+<details class="completed-event" id="辻研湯村研合同説明会">
+<summary><del>辻研湯村研合同説明会</del> <span class="event-status">終了</span></summary>
 
 - 日時：2026/11/13(金) 5講（14:35〜16:05） 
 - 場所：eDCタワー 10F
@@ -27,6 +28,7 @@
   - 研究デモ展示
   - 現役ゼミ生による相談会
 
+</details>
 
 ### ゼミ体験会
 

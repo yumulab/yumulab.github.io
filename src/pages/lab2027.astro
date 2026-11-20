@@ -164,6 +164,13 @@ const sections = headings.filter(heading => heading.depth === 2);
 
   .guide-body :global(h3) { margin-block: 32px 16px; color: var(--guide-accent); font-size: 1.2rem; }
   .guide-body :global(h4) { color: var(--guide-ink); font-size: 1.1rem; }
+  .guide-body :global(.completed-event) { margin-block: 24px; border: 1px solid var(--guide-line); border-radius: 8px; background: #f3f7fa; }
+  .guide-body :global(.completed-event > summary) { padding: 14px 16px; color: #405368; font-weight: 600; cursor: pointer; }
+  .guide-body :global(.completed-event > summary::marker) { color: var(--guide-accent); }
+  .guide-body :global(.completed-event > summary:focus-visible) { outline: 2px solid var(--guide-accent); outline-offset: 3px; border-radius: 8px; }
+  .guide-body :global(.completed-event[open] > summary) { border-bottom: 1px solid var(--guide-line); }
+  .guide-body :global(.completed-event > ul) { margin: 16px 20px 20px; }
+  .guide-body :global(.event-status) { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid #c5d2dd; border-radius: 4px; font-size: 0.95rem; font-weight: 400; }
   .guide-body :global(ul), .guide-body :global(ol) { padding-inline-start: 1.5em; }
   .guide-body :global(li) { margin-bottom: 4px; }
   .guide-body :global(li::marker) { color: var(--guide-accent); }
