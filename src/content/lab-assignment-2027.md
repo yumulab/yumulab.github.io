@@ -15,9 +15,7 @@
 
 ### 配属面談の申し込み
 
-<mark style="background-color: #fff176;"><strong>12/17追記：第2ステージの面談・訪問受付を開始しました。フォームよりお申し込みください。</strong></mark>
-
-<mark style="background-color: #fff176;"><strong>第2ステージ面談は12/21(月)〜23(水)に実施し、23(水)夜に結果を連絡します。（定員が埋まっていなければそれ以降も実施します）</strong></mark>
+<mark style="background-color: #fff176;"><strong>12/23追記：第2ステージ面談・訪問受付中です</strong></mark>
 
 - こちらのフォームからお申し込みください（大学アカウントでログイン）
   - [https://forms.gle/XgWq9ujaFucYFKZR7](https://forms.gle/XgWq9ujaFucYFKZR7)
